@@ -49,16 +49,16 @@ class PeopleRecord{
 
     public int compareTo(PeopleRecord person2) {
         int res = this.f_name.compareToIgnoreCase(person2.f_name); //comparing first names alphabetically
-        if (res != 0){
-        	return res;//if f_name > person2.f_name --> +n // if f_name < person2.f_name --> -n
-        } 
-
-        res = this.g_name.compareToIgnoreCase(person2.g_name); //comparing last names
-        if (res != 0) {
-        	return res;} //if g_name > person2.g_name --> +n // if g_name < person2.g_name --> -n
+        //if res = 0 --> equal
+        return res;//if f_name > person2.f_name --> +n // if f_name < person2.f_name --> -n
+         
 
     }
 
 
 
 }
+
+
+
+//about compareToIgnoreCase() method: 
