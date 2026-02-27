@@ -89,4 +89,16 @@ and throws a customized exception "ShortLengthException"
     }
     
     }
+
+public static void main(String[] arg){
+
+    DatabaseProcessing db = new DatabaseProcessing();
+    ArrayList<MyHashMap<String, Integer>.Entry<String, Integer>> topWords =
+            db.getMostFrequentWords(10, 3);
+
+    System.out.println("Top " + 10 + " most frequent words:");
+    for (MyHashMap<String, Integer>.Entry<String, Integer> entry : topWords) {
+        System.out.println(entry.key + " : " + entry.value);
+    }
+
 }
