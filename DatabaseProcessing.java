@@ -200,7 +200,9 @@ and throws a customized exception "ShortLengthException"
         System.out.println("");
         System.out.println("");
     //TEST FOR GETMOSTFREQUENTWORD
+        System.out.println("---------------------------------------------------------------");
         System.out.println("This is the testing and output for getMostFrequentWords()");
+        System.out.println("---------------------------------------------------------------");
         DatabaseProcessing db = new DatabaseProcessing();
         //testing the shortlengthexception 
          try {
@@ -220,6 +222,8 @@ and throws a customized exception "ShortLengthException"
             System.out.println(entry.key + " : " + entry.value);
         }
         System.out.println("-------------------End Testing for getMostFrequentWords()-------------------- ");
+        System.out.println("-----------------------------------------------------------------------------");
+
 
     
 }
