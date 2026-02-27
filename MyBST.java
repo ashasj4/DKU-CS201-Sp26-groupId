@@ -1,13 +1,12 @@
-//package org.example;
 import java.util.ArrayList;
 
 // This is the inner class that defines the node structure for the binary search tree
-class BSTNode {
-    PeopleRecord record;
-    BSTNode left;
-    BSTNode right;
+class BSTNode<R> {
+    R record;
+    BSTNode<R> left;
+    BSTNode<R> right;
 
-    public BSTNode(PeopleRecord record) {
+    public BSTNode(R record) {
         this.record = record;
         this.left = null;
         this.right = null;
@@ -56,7 +55,7 @@ public class MyBST {
 
 
     // helper method for recursive insert (using PeopleRecord's compareTo method)
-    private BSTNode insertRec(BSTNode root, PeopleRecord record) {
+    private BSTNode insertRec(BSTNode<PeopleRecord> root, PeopleRecord record) {
         // Base case: if tree is empty, create new node
         if (root == null) {
             return new BSTNode(record);
@@ -88,7 +87,7 @@ public class MyBST {
     }
 
     // helper method for recursive search
-    private void searchRec(BSTNode node, String firstName, String familyName,
+    private void searchRec(BSTNode<PeopleRecord> node, String firstName, String familyName,
                            ArrayList<PeopleRecord> results) {
         if (node == null) {
             return;
@@ -106,8 +105,6 @@ public class MyBST {
     }
 
 
-
-
     // Search: Takes first/given name and family name as parameters, returns all matching records
     public ArrayList<PeopleRecord> search(String firstName, String familyName) {
         ArrayList<PeopleRecord> results = new ArrayList<>();
@@ -116,15 +113,13 @@ public class MyBST {
     }
 
 
-
-
     // ADDITIONAL CODE inorder traversal for testing
     public void inorderTraversal() {
         inorderRec(root);
         System.out.println();
     }
 
-    private void inorderRec(BSTNode node) {
+    private void inorderRec(BSTNode<PeopleRecord> node) {
         if (node != null) {
             inorderRec(node.left);
             System.out.println(node.record.get_given_name() + " " +
@@ -133,9 +128,4 @@ public class MyBST {
         }
     }
 
-    public static void main(String[] args) {
-        // test
-        MyBST tree = new MyBST();
-        System.out.println("MyBST class is ready to use! :)");
-    }
 }
