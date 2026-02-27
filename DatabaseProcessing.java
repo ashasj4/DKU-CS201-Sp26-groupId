@@ -97,8 +97,5 @@ class DatabaseProcessing{
         return root;
     }
 
-	public static void main(String[] args){
-		//loadData("people.txt");
-		sort(loadData("people.txt"));
-	}
+
 }
