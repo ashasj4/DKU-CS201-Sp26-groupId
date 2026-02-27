@@ -111,14 +111,7 @@ class MyHeap{
         }
     
         }
-
-        
-
-    public static void main(String[] args) {
-        // test
-        MyHeap heapy = new MyHeap();
-        System.out.println("MyHeap class is ready to use! :)");
-    }    
+ 
         
     }
 
