@@ -1,4 +1,4 @@
-//package org.example;
+package org.example;
 import java.util.ArrayList;
 
 // This is the inner class that defines the node structure for the binary search tree
@@ -12,6 +12,7 @@ class BSTNode {
         this.left = null;
         this.right = null;
     }
+
 }
 
 public class MyBST {
@@ -24,6 +25,9 @@ public class MyBST {
         this.size = 0;
     }
 
+    public BSTNode get_root() {
+        return root;
+    }
 
     // helper recursive method to count nodes
     private int countNodes(BSTNode node) {
