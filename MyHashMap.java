@@ -1,4 +1,4 @@
-package org.example;
+//package org.example;
 
 
 /*
@@ -105,7 +105,22 @@ public class MyHashMap<K,V> {
         }
 
 
+<<<<<<< HEAD
         }
+//GET METHOD --> IN JAVA definition: Returns the value to which the specified key is mapped, or null if this map contains no mapping for the key
+public V get(K key) {
+    int originalIndex  = hash(key);//should return the supposed index of the entry in the bucket(array)
+    int index = originalIndex ; //to be used for probing later
+    int attempts=0;
+
+    while(hashTable[index]!=null&& attempts<tableSize){
+        if(hashTable[index].key.equals(key) && hashTable[index].state == Entry.States.CURRENT){
+            return hashTable[index].value;
+        }
+
+        }
+
+//METHODS USING GENERIC RETURN TYPES
 //GET METHOD --> IN JAVA definition: Returns the value to which the specified key is mapped, or null if this map contains no mapping for the key
 public V get(K key) {
     int originalIndex  = hash(key);//should return the supposed index of the entry in the bucket(array)

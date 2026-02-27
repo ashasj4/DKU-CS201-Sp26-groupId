@@ -12,6 +12,7 @@ class BSTNode {
         this.left = null;
         this.right = null;
     }
+
 }
 
 public class MyBST {
@@ -24,6 +25,9 @@ public class MyBST {
         this.size = 0;
     }
 
+    public BSTNode get_root() {
+        return root;
+    }
 
     // helper recursive method to count nodes
     private int countNodes(BSTNode node) {
