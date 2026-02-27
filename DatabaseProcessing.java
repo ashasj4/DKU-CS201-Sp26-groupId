@@ -183,8 +183,19 @@ and throws a customized exception "ShortLengthException"
         return root;
     }
     public static void main(String[] arg) throws ShortLengthException{
-
+//TEST FOR GETMOSTFREQUENTWORD
+    System.out.println("This is the testing and output for getMostFrequentWords()");
     DatabaseProcessing db = new DatabaseProcessing();
+    //testing the shortlengthexception 
+     try {
+        System.out.println("Testing ShortLengthException...");
+        db.getMostFrequentWords(5, 2);  // len < 3 → should trigger exception
+    } catch (ShortLengthException e) {
+        System.out.println("Caught ShortLengthException successfully!");
+        System.out.println("Message: " + e.getMessage());
+    }
+
+    //testing the normal (in-bounds) use of the method
     ArrayList<MyHashMap<String, Integer>.Entry<String, Integer>> topWords =
             db.getMostFrequentWords(10, 3);
 
@@ -192,6 +203,7 @@ and throws a customized exception "ShortLengthException"
     for (MyHashMap<String, Integer>.Entry<String, Integer> entry : topWords) {
         System.out.println(entry.key + " : " + entry.value);
     }
+    System.out.println("-------------------End Testing for getMostFrequentWords()-------------------- ");
 
     
 }
