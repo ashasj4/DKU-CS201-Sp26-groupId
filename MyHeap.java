@@ -9,7 +9,7 @@ class MyHeap{
         heap = new ArrayList<PeopleRecord>();
     }
 
-    public ArrayList get_heap_array(){
+    public ArrayList<PeopleRecord> get_heap_array(){
     	return heap;
     }
 
