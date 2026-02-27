@@ -1,6 +1,3 @@
-//package org.example;
-
-
 /*
 A hashtable-based, non-public class of map for storing people’s
 records. You must use the quadratic probing approach for key collision handling.
@@ -54,7 +51,6 @@ public class MyHashMap<K,V> {
         this(defaultCapacity);
     }
 
-
 //CONSTRUCTOR
     public MyHashMap(int initialCapacity){
         if(initialCapacity>maxCapacity){
@@ -105,12 +101,11 @@ public class MyHashMap<K,V> {
         }
 
 
-<<<<<<< HEAD
         }
 //GET METHOD --> IN JAVA definition: Returns the value to which the specified key is mapped, or null if this map contains no mapping for the key
 public V get(K key) {
     int originalIndex  = hash(key);//should return the supposed index of the entry in the bucket(array)
-    int index = originalIndex ; //to be used for probing later
+    int index = originalIndex ; //to be used for probing later   
     int attempts=0;
 
     while(hashTable[index]!=null&& attempts<tableSize){
@@ -182,4 +177,3 @@ public V get(K key) {
 
 
 }
-
