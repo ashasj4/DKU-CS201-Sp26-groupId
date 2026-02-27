@@ -183,27 +183,43 @@ and throws a customized exception "ShortLengthException"
         return root;
     }
     public static void main(String[] arg) throws ShortLengthException{
-//TEST FOR GETMOSTFREQUENTWORD
-    System.out.println("This is the testing and output for getMostFrequentWords()");
-    DatabaseProcessing db = new DatabaseProcessing();
-    //testing the shortlengthexception 
-     try {
-        System.out.println("Testing ShortLengthException...");
-        db.getMostFrequentWords(5, 2);  // len < 3 → should trigger exception
-    } catch (ShortLengthException e) {
-        System.out.println("Caught ShortLengthException successfully!");
-        System.out.println("Message: " + e.getMessage());
-    }
-
-    //testing the normal (in-bounds) use of the method
-    ArrayList<MyHashMap<String, Integer>.Entry<String, Integer>> topWords =
-            db.getMostFrequentWords(10, 3);
-
-    System.out.println("Top " + 10 + " most frequent words:");
-    for (MyHashMap<String, Integer>.Entry<String, Integer> entry : topWords) {
-        System.out.println(entry.key + " : " + entry.value);
-    }
-    System.out.println("-------------------End Testing for getMostFrequentWords()-------------------- ");
+        System.out.println("-----------------------------------");
+        System.out.println("loadData method, BST inorder traversal: ");
+        System.out.println("-----------------------------------");
+        MyBST tree = loadData("people.txt");
+        tree.inorderTraversal();
+        System.out.println("-----------------------------------");
+        System.out.println("-----------------------------------");
+        System.out.println("");
+        System.out.println("");
+        System.out.println("sort method, Heap inorder traversal: ");
+        System.out.println("-----------------------------------");
+        sort(tree);
+        System.out.println("-----------------------------------");
+        System.out.println("-----------------------------------");
+        System.out.println("");
+        System.out.println("");
+    //TEST FOR GETMOSTFREQUENTWORD
+        System.out.println("This is the testing and output for getMostFrequentWords()");
+        DatabaseProcessing db = new DatabaseProcessing();
+        //testing the shortlengthexception 
+         try {
+            System.out.println("Testing ShortLengthException...");
+            db.getMostFrequentWords(5, 2);  // len < 3 → should trigger exception
+        } catch (ShortLengthException e) {
+            System.out.println("Caught ShortLengthException successfully!");
+            System.out.println("Message: " + e.getMessage());
+        }
+    
+        //testing the normal (in-bounds) use of the method
+        ArrayList<MyHashMap<String, Integer>.Entry<String, Integer>> topWords =
+                db.getMostFrequentWords(10, 3);
+    
+        System.out.println("Top " + 10 + " most frequent words:");
+        for (MyHashMap<String, Integer>.Entry<String, Integer> entry : topWords) {
+            System.out.println(entry.key + " : " + entry.value);
+        }
+        System.out.println("-------------------End Testing for getMostFrequentWords()-------------------- ");
 
     
 }
