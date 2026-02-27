@@ -182,7 +182,7 @@ and throws a customized exception "ShortLengthException"
         }
         return root;
     }
-    public static void main(String[] arg){
+    public static void main(String[] arg) throws ShortLengthException{
 
     DatabaseProcessing db = new DatabaseProcessing();
     ArrayList<MyHashMap<String, Integer>.Entry<String, Integer>> topWords =
