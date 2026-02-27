@@ -106,6 +106,8 @@ public class MyHashMap<K,V> {
 
 
         }
+
+//METHODS USING GENERIC RETURN TYPES
 //GET METHOD --> IN JAVA definition: Returns the value to which the specified key is mapped, or null if this map contains no mapping for the key
 public V get(K key) {
     int originalIndex  = hash(key);//should return the supposed index of the entry in the bucket(array)
