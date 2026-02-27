@@ -40,7 +40,12 @@ and throws a customized exception "ShortLengthException"
 
 * */
 
-    public  ArrayList<MyHashMap<String,Integer>.Entry<String,Integer>> getMostFrequentWords(int count, int len){
+    public  ArrayList<MyHashMap<String,Integer>.Entry<String,Integer>> getMostFrequentWords(int count, int len) throws ShortLengthException{
+        //CUSTOM EXCEPTION CHECK - if the length is less than 3 the custom exception ShortLengthException and it's message will run for the user
+        if (len < 3) {
+            System.out.println("Error: length must be at least 3.");
+            throw new ShortLengthException("Length cannot be smaller than 3.");
+        }
         MyHashMap<String,Integer> WordFrequencyMap = new MyHashMap<>(10007);
 
         //File reading into HashMap key-value pairs (word = key, value = frequency)
