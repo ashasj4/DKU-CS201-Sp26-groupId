@@ -1,3 +1,4 @@
+package org.example;
 import java.util.ArrayList;
 
 // This is the inner class that defines the node structure for the binary search tree
@@ -15,7 +16,7 @@ class BSTNode<R> {
 }
 
 public class MyBST {
-    private BSTNode root;
+    private BSTNode <PeopleRecord> root;
     private int size;
 
     // Constructor
@@ -24,19 +25,19 @@ public class MyBST {
         this.size = 0;
     }
 
-    public BSTNode get_root() {
+    public BSTNode<PeopleRecord> get_root() {
         return root;
     }
 
     // helper recursive method to count nodes
-    private int countNodes(BSTNode node) {
+    private int countNodes(BSTNode<PeopleRecord> node) {
         if (node == null) {
             return 0;
         }
         return 1 + countNodes(node.left) + countNodes(node.right);
     }
     // helper recursive method to get height
-    private int getHeight(BSTNode node) {
+    private int getHeight(BSTNode<PeopleRecord> node) {
         if (node == null) {
             return 0;
         }
@@ -105,12 +106,16 @@ public class MyBST {
     }
 
 
+
+
     // Search: Takes first/given name and family name as parameters, returns all matching records
     public ArrayList<PeopleRecord> search(String firstName, String familyName) {
         ArrayList<PeopleRecord> results = new ArrayList<>();
         searchRec(root, firstName, familyName, results);
         return results;
     }
+
+
 
 
     // ADDITIONAL CODE inorder traversal for testing
