@@ -6,7 +6,11 @@ class MyHeap{
 
     //Constructor to initialize heap arraylist
     public MyHeap() {
-        heap = new ArrayList<>();
+        heap = new ArrayList<PeopleRecord>();
+    }
+
+    public ArrayList get_heap_array(){
+    	return heap;
     }
 
     //returns the index of the parent node in arraylist
@@ -44,6 +48,32 @@ class MyHeap{
         }
     }
 
+    public void heapifydown (int ind, int size){
+    	while (leftChild(ind) < size) { //ensure that nodes exist in tree
+
+			    int left = leftChild(ind); // store left child in var
+			    int right = rightChild(ind); // store right child in var
+
+			    // assume left child is smaller for now
+			    int smallerChild = left;
+
+			    // if right child exists and is smaller than left child
+			    if (right < size &&
+			        heap.get(right).compareTo(heap.get(left)) < 0) {
+			        smallerChild = right; //update smaller child
+			    }
+
+			    // if current is already smaller than smallest child, stop
+			    if (heap.get(ind).compareTo(heap.get(smallerChild)) <= 0) {
+			        break;
+			    }
+
+			    // otherwise swap with smaller child
+			    swap(ind, smallerChild);
+			    ind = smallerChild; //update current index
+			}
+    }
+
     // pseudocode:
     //check index of deleted element:
     //	if no children --> remove 
@@ -72,29 +102,7 @@ class MyHeap{
         	this.swap(ind, heap.size()-1); //swap element to delete with last element
         	heap.remove(heap.size()-1); //delete last element
         	//heapify down
-        	while (leftChild(ind) < heap.size()) { //ensure that nodes exist in tree
-
-			    int left = leftChild(ind); // store left child in var
-			    int right = rightChild(ind); // store right child in var
-
-			    // assume left child is smaller for now
-			    int smallerChild = left;
-
-			    // if right child exists and is smaller than left child
-			    if (right < heap.size() &&
-			        heap.get(right).compareTo(heap.get(left)) < 0) {
-			        smallerChild = right; //update smaller child
-			    }
-
-			    // if current is already smaller than smallest child, stop
-			    if (heap.get(ind).compareTo(heap.get(smallerChild)) <= 0) {
-			        break;
-			    }
-
-			    // otherwise swap with smaller child
-			    swap(ind, smallerChild);
-			    ind = smallerChild; //update current index
-			}
+        	heapifydown(ind, heap.size());
 	
             }
         }
@@ -103,6 +111,14 @@ class MyHeap{
         }
     
         }
+
+        
+
+    public static void main(String[] args) {
+        // test
+        MyHeap heapy = new MyHeap();
+        System.out.println("MyHeap class is ready to use! :)");
+    }    
         
     }
 
