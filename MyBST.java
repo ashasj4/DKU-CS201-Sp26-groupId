@@ -132,10 +132,4 @@ public class MyBST {
             inorderRec(node.right);
         }
     }
-
-    public static void main(String[] args) {
-        // test
-        MyBST tree = new MyBST();
-        System.out.println("MyBST class is ready to use! :)");
-    }
 }
