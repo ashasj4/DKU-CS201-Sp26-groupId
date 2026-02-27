@@ -1,4 +1,4 @@
-class PeopleRecord{
+public class PeopleRecord implements Comparable<PeopleRecord>{
 	//left and right nodes
     PeopleRecord left;
     PeopleRecord right;
@@ -48,7 +48,7 @@ class PeopleRecord{
     }
 
     public int compareTo(PeopleRecord person2) {
-        int res = this.f_name.compareToIgnoreCase(person2.f_name); //comparing first names alphabetically
+        int res = this.g_name.compareToIgnoreCase(person2.g_name); //comparing first names alphabetically
         //if res = 0 --> equal
         return res;//if f_name > person2.f_name --> +n // if f_name < person2.f_name --> -n
          
@@ -61,4 +61,4 @@ class PeopleRecord{
 
 
 
-//about compareToIgnoreCase() method: 
+//about compareToIgnoreCase() method: https://www.geeksforgeeks.org/java/java-string-comparetoignorecase-method/
