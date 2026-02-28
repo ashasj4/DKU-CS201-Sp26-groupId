@@ -1,5 +1,8 @@
 import java.util.ArrayList;
 
+//Source for implementing generic type BSTNode constructor and fixing related errors
+//https://stackoverflow.com/questions/19128858/implementing-node-as-a-generic-class
+
 // This is the inner class that defines the node structure for the binary search tree
 class BSTNode<R> {
     R record;
