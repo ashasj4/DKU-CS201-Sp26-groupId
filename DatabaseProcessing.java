@@ -29,7 +29,7 @@ names* */
         ArrayList<PeopleRecord> matches = bst.search(firstName, familyName);
         return matches;
     }
-/*
+ /*
 GETMOSTFREQUENTWORDS FUNCTION: Takes an integer count and len as parameters. It
 returns the top count most frequently appearing words (whose length is no less
 than the len) in the file "people.txt" and the frequency of each word.
@@ -40,6 +40,9 @@ not contain anything but 26 alphabets;
 
 If the parameter len is smaller than 3, the method prints an error message
 and throws a customized exception "ShortLengthException"
+
+Comparator understanding and implementation [line 90-92]: https://edstem.org/us/courses/89290/discussion/7610510 (my previous post in ed discussion)
+https://www.geeksforgeeks.org/java/java-comparator-interface/
 
 * */
 
@@ -249,57 +252,101 @@ and throws a customized exception "ShortLengthException"
         System.out.println("-----------------------------------");
         System.out.println("");
         System.out.println("");
-    //TEST FOR GETMOSTFREQUENTWORD
+
+        //TEST FOR SEARCH
+        System.out.println("---------------------------------------------------------------");
+        System.out.println("This is the testing and output for search()");
+        System.out.println("---------------------------------------------------------------");
+        DatabaseProcessing db = new DatabaseProcessing();
+        db.bst = new MyBST();
+        //inserting random testcases copied from person.txt
+        db.bst.insert(new PeopleRecord("Danica;Bruschke;Stevens, Charles T;840 15th Ave;Waco;McLennan;TX;76708;254-782-8569;254-205-1422;danica_bruschke@gmail.com;http://www.stevenscharlest.com;03/20/1975"));
+        db.bst.insert(new PeopleRecord("Chanel;Caudy;Professional Image Inc;86 Nw 66th St #8673;Shawnee;Johnson;KS;66218;913-388-2079;913-899-1103;chanel.caudy@caudy.org;http://www.professionalimageinc.com;09/13/1980"));
+        db.bst.insert(new PeopleRecord("Josephine;Darakjy;Chanay, Jeffrey A Esq;4 B Blue Ridge Blvd;Brighton;Livingston;MI;48116;810-292-9388;810-374-9840;josephine_darakjy@darakjy.org;http://www.chanayjeffreyaesq.com;01/12/1976"));
+        db.bst.insert(new PeopleRecord("Marcia;France;Rousseaux, Michael Esq;56 E Morehead St;Laredo;Webb;TX;78045;956-537-6195;956-841-7216;calbares@gmail.com;http://www.rousseauxmichaelesq.com;11/04/1983"));
+
+        System.out.println("Searching for Chanel Caudy (person who's record has been added in)");
+        ArrayList<PeopleRecord> results = db.search("Chanel","Caudy");
+        if(!results.isEmpty()){
+            System.out.println("Found " + results.size() + " record(s):");
+            for (PeopleRecord record : results) { //for loop since the return type for search is an ArrayList
+                System.out.println("  - " + record.get_given_name() + " " + record.get_family_name());
+        }
+        }else{
+            System.out.println("Not found");
+        }
+
+        System.out.println("");
+
+        System.out.println("Searching for Mustafa Misir (person who's record has NOT been added in)");
+        results = db.search("Mustafa","Misir");
+        if(!results.isEmpty()){
+            System.out.println("Found " + results.size() + " record(s):");
+            for (PeopleRecord record : results) {
+                System.out.println("  - " + record.get_given_name() + " " + record.get_family_name());
+            }
+        }else{
+            System.out.println("This person is not found in the records");
+        }
+        System.out.println("");
+        System.out.println("-------------------End Testing for search()---------------------------------- ");
+        System.out.println("-----------------------------------------------------------------------------");
+        System.out.println("");
+        System.out.println("");
+
+
+
+        //TEST FOR GETMOSTFREQUENTWORD
         System.out.println("---------------------------------------------------------------");
         System.out.println("This is the testing and output for getMostFrequentWords()");
         System.out.println("---------------------------------------------------------------");
-        DatabaseProcessing db = new DatabaseProcessing();
-        //testing the shortlengthexception 
-         try {
+
+        //testing the shortlengthexception
+        try {
             System.out.println("Testing ShortLengthException...");
-            db.getMostFrequentWords(5, 2);  // len < 3 → should trigger exception
+            System.out.println("");
+            db.getMostFrequentWords(5, 2);  // len < 3 → should trigger ShortLengthException
         } catch (ShortLengthException e) {
             System.out.println("Caught ShortLengthException successfully!");
             System.out.println("Message: " + e.getMessage());
         }
-    
+        System.out.println("");
+        System.out.println("");
+
         //testing the normal (in-bounds) use of the method
         ArrayList<MyHashMap<String, Integer>.Entry<String, Integer>> topWords =
                 db.getMostFrequentWords(10, 3);
-    
+
         System.out.println("Top " + 10 + " most frequent words:");
         for (MyHashMap<String, Integer>.Entry<String, Integer> entry : topWords) {
             System.out.println(entry.key + " : " + entry.value);
         }
         System.out.println("-------------------End Testing for getMostFrequentWords()-------------------- ");
         System.out.println("-----------------------------------------------------------------------------");
+        System.out.println("");
+        System.out.println("");
 
-        
+
+
         System.out.println("---------------------------------------------------------------");
         System.out.println("This is the testing of the Additional Method for the MyBST node visualization");
         System.out.println("---------------------------------------------------------------");
-        
-        MyBST testBST = new MyBST();//new instance for this test
+
+        MyBST testBST = new MyBST();
 
         // adding sample people records
-        PeopleRecord p1 = new PeopleRecord("John;Doe;Company1;123 Main St;New York;NY;NY;10001;123-4567;123-4568;john@email.com;web1.com;01/01/1990");
-        PeopleRecord p2 = new PeopleRecord("Alice;Smith;Company2;456 Oak Ave;Los Angeles;LA;CA;90001;234-5678;234-5679;alice@email.com;web2.com;02/02/1991");
-        PeopleRecord p3 = new PeopleRecord("Bob;Johnson;Company3;789 Pine Rd;Chicago;Cook;IL;60601;345-6789;345-6780;bob@email.com;web3.com;03/03/1992");
-        PeopleRecord p4 = new PeopleRecord("Zoe;Williams;Company4;321 Elm St;Houston;Harris;TX;77001;456-7890;456-7891;zoe@email.com;web4.com;04/04/1993");
-        PeopleRecord p5 = new PeopleRecord("Charlie;Brown;Company5;654 Cedar Ln;Phoenix;Maricopa;AZ;85001;567-8901;567-8902;charlie@email.com;web5.com;05/05/1994");
 
-
-        testBST.insert(p1); // John
-        testBST.insert(p2); // Alice
-        testBST.insert(p3); // Bob
-        testBST.insert(p4); // Zoe
-        testBST.insert(p5); // Charlie
+        testBST.insert(new PeopleRecord("Glen;Bartolet;Metlab Testing Services;8739 Hudson St;Vashon;King;WA;98070;206-697-5796;206-389-1482;glen_bartolet@hotmail.com;http://www.metlabtestingservices.com;05/18/1985"));
+        testBST.insert(new PeopleRecord("Marcia;France;Solove, Robert A Esq;49440 Dearborn St;Norwalk;Fairfield;CT;6854;203-461-1949;203-938-2557;zona@hotmail.com;http://www.soloverobertaesq.com;12/29/1997"));
+        testBST.insert(new PeopleRecord("Lizette;Stem;Edward S Katz;501 N 19th Ave;Cherry Hill;Camden;NJ;8002;856-487-5412;856-702-3676;lizette.stem@aol.com;http://www.edwardskatz.com;03/18/1962"));
+        testBST.insert(new PeopleRecord("Viva;Toelkes;Mark Iv Press Ltd;4284 Dorigo Ln;Chicago;Cook;IL;60647;773-446-5569;773-352-3437;viva.toelkes@gmail.com;http://www.markivpressltd.com;04/03/1996"));
+        testBST.insert(new PeopleRecord("Hubert;Walthall;Dee, Deanna;95 Main Ave #2;Barberton;Summit;OH;44203;330-903-1345;330-566-8898;hubert@walthall.org;http://www.deedeanna.com;11/17/1973"));
 
         //printing out the tree visualization
         System.out.println("BST STRUCTURE:");
         testBST.printBST();
 
-        // Print the tree info
+        // Print tree info
         int[] info = testBST.getInfo();
         System.out.println("\nTree Statistics:");
         System.out.println("  Total nodes: " + info[0]);
@@ -307,9 +354,7 @@ and throws a customized exception "ShortLengthException"
 
         System.out.println("--------------------------------------------------------------------------------- ");
         System.out.println("----------------------------------------------------------------------------------");
-
-        
-             
+       
 }
 }
 
