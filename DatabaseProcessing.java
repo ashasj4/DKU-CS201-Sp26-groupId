@@ -29,7 +29,8 @@ names* */
         ArrayList<PeopleRecord> matches = bst.search(firstName, familyName);
         return matches;
     }
- GETMOSTFREQUENTWORDS FUNCTION: Takes an integer count and len as parameters. It
+/*
+GETMOSTFREQUENTWORDS FUNCTION: Takes an integer count and len as parameters. It
 returns the top count most frequently appearing words (whose length is no less
 than the len) in the file "people.txt" and the frequency of each word.
 
