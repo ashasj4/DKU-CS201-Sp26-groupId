@@ -132,5 +132,22 @@ public class MyBST {
             inorderRec(node.right);
         }
     }
+//ADDITION FEATURE: METHOD TO VISUALIZE BST NODES STRUCTURES
+    public void printBST() {
+        printBST(root, 0,"");
+    }
 
+
+    private void printBST(BSTNode<PeopleRecord> node,int level, String side) {
+        if(node==null) return;
+        for(int i =0; i<level;i++){
+            System.out.print(" ");
+        }
+        System.out.println("|--"+side+ node.record.get_given_name());
+
+        printBST(node.left, level+1,"left child ");
+        printBST(node.right, level+1, "right child ");
+
+
+    }
 }
