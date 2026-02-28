@@ -1,3 +1,6 @@
+//Resources:
+// Java Read Files: https://www.w3schools.com/java/java_files_read.asp
+// Heap Sort Inspiration: https://www.geeksforgeeks.org/dsa/heap-sort/
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -99,6 +102,7 @@ and throws a customized exception "ShortLengthException"
     //2. use each string line to create a PeopleRecord object
     //3. add each PeopleRecord object to the BST tree
     //4. get info
+    //For this method, I got help from w3schools with file reading
     public static MyBST loadData(String file){
         File fileObj = new File(file); 
         MyBST node = new MyBST(); //initialize Binary Search Tree obj
@@ -118,18 +122,18 @@ and throws a customized exception "ShortLengthException"
         return node;   
 
     }
-
+    //heapsort method. Since our heap is min, heap sort method will sort data in a descending way according to alphabetical order.
     public static void sort(MyBST tree){
         //use traversal to iterate through tree nodes
         // each time, insert an object to heap
         //add heap sort method in MyHeap class
 
-        MyHeap heapObj = new MyHeap();
+        MyHeap<PeopleRecord> heapObj = new MyHeap<>();
         inorderHeap(tree.get_root(),heapObj);
         ArrayList<PeopleRecord> heap_list = heapObj.get_heap_array(); //linked list for heap tree
         //System.out.println(Arrays.toString(heap));
-        
-        //heap sort for max heap
+
+        //heap sort for max heap, inspired by Geeksforgeeks
         int n = heap_list.size();
         for (int i = n - 1; i > 0; i--) {
             // Move current root to end
@@ -140,18 +144,24 @@ and throws a customized exception "ShortLengthException"
             // Call max heapify on the reduced heap
             heapObj.heapifydown(0, i);
         }
-        buildTree(heap_list);
+        //ADDITIONAL way to store tree--> linked list
+        BSTNode newRoot = buildTree(heap_list);
+    
             
         //test out results
+        printHeapPretty(heap_list); //using visualization
+        /*
         for (PeopleRecord person : heap_list) {
         System.out.println(
             person.get_given_name() + " " +
             person.get_family_name()
         );
-    }
+        }
+        */
+        
     }
     //inorder traversal -->to heapify BST tree
-    private static void inorderHeap(BSTNode node, MyHeap heaplst) {
+    private static void inorderHeap(BSTNode node, MyHeap<PeopleRecord> heaplst) {
         if (node != null) {
             inorderHeap(node.left, heaplst);
             heaplst.insert(node.record);
@@ -182,9 +192,48 @@ and throws a customized exception "ShortLengthException"
         }
         return root;
     }
+
+    //VISUALIZATION
+    // Prints the heap in a tree-like format (level by level)
+    public static void printHeapPretty(ArrayList<PeopleRecord> heap) {
+        int n = heap.size();   // total number of elements in heap
+        int level = 0;         // current level in the heap
+        int index = 0;         // index to track position in array
+
+        // Continue until all elements are printed
+        while (index < n) {
+
+            // Number of nodes at current level (1, 2, 4, 8, ...)
+            int nodesInLevel = (int) Math.pow(2, level);
+            
+            // Calculate indentation to make output look like a tree
+            int spaces = (int) Math.pow(2, 4 - level);
+            printSpaces(spaces);
+
+            // Print all nodes in this level
+            for (int i = 0; i < nodesInLevel && index < n; i++) {
+                System.out.print("[" + heap.get(index).get_given_name() + "]");
+                printSpaces(spaces * 2);  // spacing between nodes
+                index++;
+            }
+
+            System.out.println();  // move to next line
+            level++;               // go to next level
+        }
+    }
+    //helper method to printHeapPretty method, printing spaces
+    private static void printSpaces(int count) {
+    for (int i = 0; i < count; i++) {
+        System.out.print(" ");
+    }
+    }
+
+
+
+    //Testing and Printing Out Results
     public static void main(String[] arg) throws ShortLengthException{
         System.out.println("-----------------------------------");
-        System.out.println("loadData method, BST inorder traversal: ");
+        System.out.println("This is the testing and output for loadData() method, BST inorder traversal: ");
         System.out.println("-----------------------------------");
         MyBST tree = loadData("people.txt");
         tree.inorderTraversal();
@@ -192,7 +241,7 @@ and throws a customized exception "ShortLengthException"
         System.out.println("-----------------------------------");
         System.out.println("");
         System.out.println("");
-        System.out.println("sort method, Heap inorder traversal: ");
+        System.out.println("This is the testing and output for sort() method, Heap inorder traversal: ");
         System.out.println("-----------------------------------");
         sort(tree);
         System.out.println("-----------------------------------");
@@ -223,9 +272,8 @@ and throws a customized exception "ShortLengthException"
         }
         System.out.println("-------------------End Testing for getMostFrequentWords()-------------------- ");
         System.out.println("-----------------------------------------------------------------------------");
-
-
-    
+        
+             
 }
 }
 
