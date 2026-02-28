@@ -145,7 +145,7 @@ and throws a customized exception "ShortLengthException"
             heapObj.heapifydown(0, i);
         }
         //ADDITIONAL way to store tree--> linked list
-        BSTNode newRoot = buildTree(heap_list);
+        BSTNode<PeopleRecord> newRoot = buildTree(heap_list);
     
             
         //test out results
@@ -171,22 +171,22 @@ and throws a customized exception "ShortLengthException"
     }
 
     //build a tree linked list using an arraylist
-    private static BSTNode buildTree(ArrayList<PeopleRecord> list) {
+    private static BSTNode<PeopleRecord> buildTree(ArrayList<PeopleRecord> list) {
         if (list.isEmpty()) return null;
-        BSTNode <PeopleRecord> root = new BSTNode(list.get(0));
+        BSTNode<PeopleRecord> root = new BSTNode<>(list.get(0));
         ArrayList<BSTNode<PeopleRecord>> q = new ArrayList<>();
         q.add(root);
         int i = 1;
         while (!q.isEmpty() && i < list.size()) {
-            BSTNode node = q.get(0);
+            BSTNode<PeopleRecord> node = q.get(0);
             q.remove(0);
             if (i < list.size()) {
-                node.left = new BSTNode(list.get(i));
+                node.left = new BSTNode<>(list.get(i));
                 q.add(node.left);
             }
             i++;
             if (i < list.size()) {
-                node.right = new BSTNode(list.get(i));
+                node.right = new BSTNode<>(list.get(i));
                 q.add(node.right);
             }
             i++;
