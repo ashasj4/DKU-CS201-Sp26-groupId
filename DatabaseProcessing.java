@@ -29,8 +29,7 @@ names* */
         ArrayList<PeopleRecord> matches = bst.search(firstName, familyName);
         return matches;
     }
- /*
-GETMOSTFREQUENTWORDS FUNCTION: Takes an integer count and len as parameters. It
+ GETMOSTFREQUENTWORDS FUNCTION: Takes an integer count and len as parameters. It
 returns the top count most frequently appearing words (whose length is no less
 than the len) in the file "people.txt" and the frequency of each word.
 
@@ -56,12 +55,12 @@ and throws a customized exception "ShortLengthException"
             String line;
             while ((line = br.readLine()) != null) {
                 String[] words = new String[6];
-                words = line.split(";");
-                for(int i = 0; i<6;i++){
-                    String currentword[] = words[i].split(" ");
-                    for(int j =0; j< currentword.length;j++){
+                words = line.split(";"); //first split all the different attributes/fields
+                for(int i = 0; i<6;i++){ //iterating through all the diff string attributes
+                    String currentword[] = words[i].split(" "); //for fields such as adress or last name ->that have strings with multiple words in it
+                    for(int j =0; j< currentword.length;j++){ //iterating through each word in each attribute
                         String word = currentword[j];
-                        word = word.replaceAll("[^a-zA-Z]", "").toLowerCase();
+                        word = word.replaceAll("[^a-zA-Z]", "").toLowerCase(); //making all words lowercase so
                         if(word.length()>=len){
                             if(WordFrequencyMap.search(word)) {
                                 int currentCount = WordFrequencyMap.get(word);
