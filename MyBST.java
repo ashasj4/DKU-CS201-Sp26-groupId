@@ -132,4 +132,22 @@ public class MyBST {
         }
     }
 
+    
+//ADDITION FEATURE: METHOD TO VISUALIZE BST NODES STRUCTURES
+    public void printBST() { //first method to be called for the root node (when method is called without any parameters)
+        printBST(root, 0,"");
+    }
+
+
+    private void printBST(BSTNode<PeopleRecord> node,int level, String side) { //recursive printing method to be called for any subsequent myBST nodes after the root node
+        if(node==null) return;
+        for(int i =0; i<level;i++){
+            System.out.print(" ");
+        }
+        System.out.println("|--"+side+ node.record.get_given_name());
+
+        printBST(node.left, level+1,"left child ");
+        printBST(node.right, level+1, "right child ");
+
+    }
 }
