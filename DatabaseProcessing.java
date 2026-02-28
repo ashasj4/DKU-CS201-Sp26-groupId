@@ -173,8 +173,8 @@ and throws a customized exception "ShortLengthException"
     //build a tree linked list using an arraylist
     private static BSTNode buildTree(ArrayList<PeopleRecord> list) {
         if (list.isEmpty()) return null;
-        BSTNode root = new BSTNode(list.get(0));
-        ArrayList<BSTNode> q = new ArrayList<>();
+        BSTNode <PeopleRecord> root = new BSTNode(list.get(0));
+        ArrayList<BSTNode<PeopleRecord>> q = new ArrayList<>();
         q.add(root);
         int i = 1;
         while (!q.isEmpty() && i < list.size()) {
