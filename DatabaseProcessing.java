@@ -1,4 +1,4 @@
-//Respurces:
+//Resources:
 // Java Read Files: https://www.w3schools.com/java/java_files_read.asp
 // Heap Sort Inspiration: https://www.geeksforgeeks.org/dsa/heap-sort/
 import java.io.FileNotFoundException;
@@ -29,7 +29,7 @@ names* */
         ArrayList<PeopleRecord> matches = bst.search(firstName, familyName);
         return matches;
     }
- /*
+/*
 GETMOSTFREQUENTWORDS FUNCTION: Takes an integer count and len as parameters. It
 returns the top count most frequently appearing words (whose length is no less
 than the len) in the file "people.txt" and the frequency of each word.
@@ -56,12 +56,12 @@ and throws a customized exception "ShortLengthException"
             String line;
             while ((line = br.readLine()) != null) {
                 String[] words = new String[6];
-                words = line.split(";");
-                for(int i = 0; i<6;i++){
-                    String currentword[] = words[i].split(" ");
-                    for(int j =0; j< currentword.length;j++){
+                words = line.split(";"); //first split all the different attributes/fields
+                for(int i = 0; i<6;i++){ //iterating through all the diff string attributes
+                    String currentword[] = words[i].split(" "); //for fields such as adress or last name ->that have strings with multiple words in it
+                    for(int j =0; j< currentword.length;j++){ //iterating through each word in each attribute
                         String word = currentword[j];
-                        word = word.replaceAll("[^a-zA-Z]", "").toLowerCase();
+                        word = word.replaceAll("[^a-zA-Z]", "").toLowerCase(); //making all words lowercase so
                         if(word.length()>=len){
                             if(WordFrequencyMap.search(word)) {
                                 int currentCount = WordFrequencyMap.get(word);
@@ -129,7 +129,7 @@ and throws a customized exception "ShortLengthException"
         //add heap sort method in MyHeap class
 
         MyHeap<PeopleRecord> heapObj = new MyHeap<>();
-        inorderHeap(tree.get_root(),heapObj);
+        inorderHeap((BSTNode<PeopleRecord>)tree.get_root(),heapObj);
         ArrayList<PeopleRecord> heap_list = heapObj.get_heap_array(); //linked list for heap tree
         //System.out.println(Arrays.toString(heap));
 
@@ -161,7 +161,8 @@ and throws a customized exception "ShortLengthException"
         
     }
     //inorder traversal -->to heapify BST tree
-    private static void inorderHeap(BSTNode node, MyHeap<PeopleRecord> heaplst) {
+    private static void inorderHeap(BSTNode <PeopleRecord> node, MyHeap<PeopleRecord> heaplst) {
+
         if (node != null) {
             inorderHeap(node.left, heaplst);
             heaplst.insert(node.record);
@@ -272,6 +273,41 @@ and throws a customized exception "ShortLengthException"
         }
         System.out.println("-------------------End Testing for getMostFrequentWords()-------------------- ");
         System.out.println("-----------------------------------------------------------------------------");
+
+        
+        System.out.println("---------------------------------------------------------------");
+        System.out.println("This is the testing of the Additional Method for the MyBST node visualization");
+        System.out.println("---------------------------------------------------------------");
+        
+        MyBST testBST = new MyBST();//new instance for this test
+
+        // adding sample people records
+        PeopleRecord p1 = new PeopleRecord("John;Doe;Company1;123 Main St;New York;NY;NY;10001;123-4567;123-4568;john@email.com;web1.com;01/01/1990");
+        PeopleRecord p2 = new PeopleRecord("Alice;Smith;Company2;456 Oak Ave;Los Angeles;LA;CA;90001;234-5678;234-5679;alice@email.com;web2.com;02/02/1991");
+        PeopleRecord p3 = new PeopleRecord("Bob;Johnson;Company3;789 Pine Rd;Chicago;Cook;IL;60601;345-6789;345-6780;bob@email.com;web3.com;03/03/1992");
+        PeopleRecord p4 = new PeopleRecord("Zoe;Williams;Company4;321 Elm St;Houston;Harris;TX;77001;456-7890;456-7891;zoe@email.com;web4.com;04/04/1993");
+        PeopleRecord p5 = new PeopleRecord("Charlie;Brown;Company5;654 Cedar Ln;Phoenix;Maricopa;AZ;85001;567-8901;567-8902;charlie@email.com;web5.com;05/05/1994");
+
+
+        testBST.insert(p1); // John
+        testBST.insert(p2); // Alice
+        testBST.insert(p3); // Bob
+        testBST.insert(p4); // Zoe
+        testBST.insert(p5); // Charlie
+
+        //printing out the tree visualization
+        System.out.println("BST STRUCTURE:");
+        testBST.printBST();
+
+        // Print the tree info
+        int[] info = testBST.getInfo();
+        System.out.println("\nTree Statistics:");
+        System.out.println("  Total nodes: " + info[0]);
+        System.out.println("  Tree height: " + info[1]);
+
+        System.out.println("--------------------------------------------------------------------------------- ");
+        System.out.println("----------------------------------------------------------------------------------");
+
         
              
 }

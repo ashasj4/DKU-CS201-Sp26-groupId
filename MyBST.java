@@ -1,13 +1,12 @@
-//package org.example;
 import java.util.ArrayList;
 
 // This is the inner class that defines the node structure for the binary search tree
-class BSTNode {
-    PeopleRecord record;
-    BSTNode left;
-    BSTNode right;
+class BSTNode<R> {
+    R record;
+    BSTNode<R> left;
+    BSTNode<R> right;
 
-    public BSTNode(PeopleRecord record) {
+    public BSTNode(R record) {
         this.record = record;
         this.left = null;
         this.right = null;
@@ -16,7 +15,7 @@ class BSTNode {
 }
 
 public class MyBST {
-    private BSTNode root;
+    private BSTNode <PeopleRecord> root;
     private int size;
 
     // Constructor
@@ -25,19 +24,19 @@ public class MyBST {
         this.size = 0;
     }
 
-    public BSTNode get_root() {
+    public BSTNode<PeopleRecord> get_root() {
         return root;
     }
 
     // helper recursive method to count nodes
-    private int countNodes(BSTNode node) {
+    private int countNodes(BSTNode<PeopleRecord> node) {
         if (node == null) {
             return 0;
         }
         return 1 + countNodes(node.left) + countNodes(node.right);
     }
     // helper recursive method to get height
-    private int getHeight(BSTNode node) {
+    private int getHeight(BSTNode<PeopleRecord> node) {
         if (node == null) {
             return 0;
         }
@@ -56,7 +55,7 @@ public class MyBST {
 
 
     // helper method for recursive insert (using PeopleRecord's compareTo method)
-    private BSTNode insertRec(BSTNode root, PeopleRecord record) {
+    private BSTNode insertRec(BSTNode<PeopleRecord> root, PeopleRecord record) {
         // Base case: if tree is empty, create new node
         if (root == null) {
             return new BSTNode(record);
@@ -88,7 +87,7 @@ public class MyBST {
     }
 
     // helper method for recursive search
-    private void searchRec(BSTNode node, String firstName, String familyName,
+    private void searchRec(BSTNode<PeopleRecord> node, String firstName, String familyName,
                            ArrayList<PeopleRecord> results) {
         if (node == null) {
             return;
@@ -124,12 +123,31 @@ public class MyBST {
         System.out.println();
     }
 
-    private void inorderRec(BSTNode node) {
+    private void inorderRec(BSTNode<PeopleRecord> node) {
         if (node != null) {
             inorderRec(node.left);
             System.out.println(node.record.get_given_name() + " " +
                     node.record.get_family_name());
             inorderRec(node.right);
         }
+    }
+
+    
+//ADDITION FEATURE: METHOD TO VISUALIZE BST NODES STRUCTURES
+    public void printBST() { //first method to be called for the root node (when method is called without any parameters)
+        printBST(root, 0,"");
+    }
+
+
+    private void printBST(BSTNode<PeopleRecord> node,int level, String side) { //recursive printing method to be called for any subsequent myBST nodes after the root node
+        if(node==null) return;
+        for(int i =0; i<level;i++){
+            System.out.print(" ");
+        }
+        System.out.println("|--"+side+ node.record.get_given_name());
+
+        printBST(node.left, level+1,"left child ");
+        printBST(node.right, level+1, "right child ");
+
     }
 }
