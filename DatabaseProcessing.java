@@ -272,6 +272,40 @@ and throws a customized exception "ShortLengthException"
         }
         System.out.println("-------------------End Testing for getMostFrequentWords()-------------------- ");
         System.out.println("-----------------------------------------------------------------------------");
+
+        
+        System.out.println("---------------------------------------------------------------");
+        System.out.println("This is the testing of the Additional Method for the MyBST node visualization");
+        System.out.println("---------------------------------------------------------------");
+        
+        MyBST testBST = new MyBST();//new instance for this test
+
+        // adding sample people records
+        PeopleRecord p1 = new PeopleRecord("John;Doe;Company1;123 Main St;New York;NY;NY;10001;123-4567;123-4568;john@email.com;web1.com;01/01/1990");
+        PeopleRecord p2 = new PeopleRecord("Alice;Smith;Company2;456 Oak Ave;Los Angeles;LA;CA;90001;234-5678;234-5679;alice@email.com;web2.com;02/02/1991");
+        PeopleRecord p3 = new PeopleRecord("Bob;Johnson;Company3;789 Pine Rd;Chicago;Cook;IL;60601;345-6789;345-6780;bob@email.com;web3.com;03/03/1992");
+        PeopleRecord p4 = new PeopleRecord("Zoe;Williams;Company4;321 Elm St;Houston;Harris;TX;77001;456-7890;456-7891;zoe@email.com;web4.com;04/04/1993");
+        PeopleRecord p5 = new PeopleRecord("Charlie;Brown;Company5;654 Cedar Ln;Phoenix;Maricopa;AZ;85001;567-8901;567-8902;charlie@email.com;web5.com;05/05/1994");
+
+
+        testBST.insert(p1); // John
+        testBST.insert(p2); // Alice
+        testBST.insert(p3); // Bob
+        testBST.insert(p4); // Zoe
+        testBST.insert(p5); // Charlie
+
+        //printing out the tree visualization
+        System.out.println("BST STRUCTURE:");
+        testBST.printBST();
+
+        // Print the tree info
+        int[] info = testBST.getInfo();
+        System.out.println("\nTree Statistics:");
+        System.out.println("  Total nodes: " + info[0]);
+        System.out.println("  Tree height: " + info[1]);
+
+        System.out.println("--------------------------------------------------------------------------------- ");
+        System.out.println("----------------------------------------------------------------------------------");
         
              
 }
