@@ -129,7 +129,7 @@ and throws a customized exception "ShortLengthException"
         //add heap sort method in MyHeap class
 
         MyHeap<PeopleRecord> heapObj = new MyHeap<>();
-        inorderHeap(tree.get_root(),heapObj);
+        inorderHeap((BSTNode<PeopleRecord>)tree.get_root(),heapObj);
         ArrayList<PeopleRecord> heap_list = heapObj.get_heap_array(); //linked list for heap tree
         //System.out.println(Arrays.toString(heap));
 
@@ -161,7 +161,7 @@ and throws a customized exception "ShortLengthException"
         
     }
     //inorder traversal -->to heapify BST tree
-    private static void inorderHeap(BSTNode node, MyHeap<PeopleRecord> heaplst) {
+    private static void inorderHeap(BSTNode <PeopleRecord> node, MyHeap<PeopleRecord> heaplst) {
         if (node != null) {
             inorderHeap(node.left, heaplst);
             heaplst.insert(node.record);
