@@ -1,15 +1,18 @@
+//Resources: 
+// Heap Inspiration: https://www.geeksforgeeks.org/java/heap-implementation-in-java/
+
 import java.util.*;
 
 // MinHeap class using arraylist
-class MyHeap{
-	private ArrayList<PeopleRecord> heap;
+public class MyHeap<T extends Comparable<? super T>>{
+	private ArrayList<T> heap;
 
     //Constructor to initialize heap arraylist
     public MyHeap() {
-        heap = new ArrayList<PeopleRecord>();
+        heap = new ArrayList<>();
     }
 
-    public ArrayList get_heap_array(){
+    public ArrayList<T> get_heap_array(){
     	return heap;
     }
 
@@ -24,7 +27,7 @@ class MyHeap{
 
     // Swaps the elements at indices i and j in arraylist
     private void swap(int i, int j) {
-        PeopleRecord temp = heap.get(i);
+        T temp = heap.get(i);
         heap.set(i, heap.get(j));
         heap.set(j, temp);
     }
@@ -32,7 +35,7 @@ class MyHeap{
 
     // Inserts a new value into the heap tree
 
-    public void insert(PeopleRecord new_value) {
+    public void insert(T new_value) {
         // Add new person object at the end of the heap arraylist
         heap.add(new_value); 
         // Get the index of the new value, store it in a variable
@@ -80,7 +83,7 @@ class MyHeap{
     //	if 1 child --> swap with child and remove
     //  if 2 children or more --> swap with last element, delete, and heapify down
   
-    public void delete(PeopleRecord deleted_value) {
+    public void delete(T deleted_value) {
         // 
         int ind = heap.indexOf(deleted_value); //get index of intended deleted value
 
@@ -111,9 +114,10 @@ class MyHeap{
         }
     
         }
+
+
  
         
     }
 
-//resources: https://www.geeksforgeeks.org/java/heap-implementation-in-java/
 
